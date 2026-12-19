@@ -17,6 +17,20 @@ function git(repoRoot: string, args: string[]): string {
   return execFileSync('git', args, gitOpts(repoRoot));
 }
 
+function historyRemote(repoRoot: string): string | null {
+  try {
+    const url = git(repoRoot, ['remote', 'get-url', 'origin']).trim();
+    if (url) return url;
+  } catch {
+    // Vercel clone has no remotes
+  }
+  const owner = process.env.VERCEL_GIT_REPO_OWNER;
+  const slug = process.env.VERCEL_GIT_REPO_SLUG;
+  if (owner && slug) return `https://github.com/${owner}/${slug}.git`;
+  if (process.env.VERCEL) return 'https://github.com/keitaroooo/techblog.git';
+  return null;
+}
+
 function deepenIfShallow(repoRoot: string): void {
   try {
     if (
@@ -24,8 +38,10 @@ function deepenIfShallow(repoRoot: string): void {
     ) {
       return;
     }
-    // shortcut: Vercel clones --depth=10; unshallow restores per-file dates. If origin fetch fails, boundary dates are dropped below.
-    git(repoRoot, ['fetch', '--unshallow', '--quiet']);
+    // shortcut: Vercel clones --depth=10 with no origin; fetch --unshallow without a URL exits 0 and stays shallow. Boundary dates are dropped below if this still fails.
+    const remote = historyRemote(repoRoot);
+    if (!remote) return;
+    git(repoRoot, ['fetch', '--unshallow', '--quiet', remote]);
   } catch {
     // keep going; shallow-boundary dates are untrustworthy
   }

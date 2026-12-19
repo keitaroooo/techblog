@@ -8,7 +8,13 @@ class MyDocument extends Document {
       <Html lang="ja-JP">
         <Head>
           {/* テーマカラーを指定 */}
-          <meta name="theme-color" content="#333" />
+          <meta name="theme-color" content="#197a4b" />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap"
+          />
           {/* TwitterでのOGP設定 */}
           {/* Twitter上での表示タイプを指定 */}
           <meta name="twitter:card" content="summary_large_image" />

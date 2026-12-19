@@ -42,6 +42,9 @@ const Toc = styled.aside`
   position: sticky;
   top: 1rem;
   min-width: 0;
+  padding: 1rem;
+  background: var(--color-neutral-white);
+  border: 1px solid var(--color-neutral-solid-gray-420);
 
   @media (max-width: 1020px) {
     grid-column: 1;
@@ -53,7 +56,8 @@ const Toc = styled.aside`
 
 const TocTitle = styled.p`
   margin: 0 0 0.5rem;
-  font-weight: bold;
+  font-weight: 700;
+  color: var(--color-neutral-solid-gray-900);
 `;
 
 const TocList = styled.ul`

@@ -46,16 +46,6 @@ const Layout = (props: Layout): React.ReactElement => {
         )}
       </header>
       <main>{children}</main>
-
-      <style jsx>
-        {`
-          main {
-            max-width: 60rem;
-            padding: 0 1rem;
-            margin: 3rem auto 6rem;
-          }
-        `}
-      </style>
     </div>
   );
 };

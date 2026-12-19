@@ -30,13 +30,18 @@ const Home = ({
         <style jsx>
           {`
             small {
-              color: #666;
+              color: var(--color-neutral-solid-gray-700);
             }
 
             ul {
               list-style: none;
               padding: 0;
               margin: 0;
+            }
+
+            li {
+              padding: 1rem 0;
+              border-bottom: 1px solid var(--color-neutral-solid-gray-420);
             }
           `}
         </style>
